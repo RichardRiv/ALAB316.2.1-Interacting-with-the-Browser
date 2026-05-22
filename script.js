@@ -23,8 +23,8 @@ if (num > 100) num--;
 
 let guessesLeft = 9;
 let won = false;
-
-do {
+setTimeout(game, 1000);
+function game() {
 	let guess = prompt('Guess the number:');
 
 	if (guess > num) {
@@ -33,14 +33,14 @@ do {
 		);
 		highBoxes.forEach((box) => (box.style.backgroundColor = 'red'));
 
-		alert('Guess is too high');
+		alert(`Guess is too high. \nYou have ${guessesLeft} guesses left.`);
 	} else if (guess < num) {
 		let lowBoxes = document.querySelectorAll(
 			`#grid-container div:nth-Child(-n + ${guess})`,
 		);
 		lowBoxes.forEach((box) => (box.style.backgroundColor = 'red'));
 
-		alert('Guess is too low');
+		alert(`Guess is too low. \nYou have ${guessesLeft} guesses left.`);
 	} else {
 		document.querySelector(
 			`#grid-container div:nth-Child(${guess})`,
@@ -48,12 +48,10 @@ do {
 
 		alert('You got it right!');
 		won = true;
-		break;
+		return;
 	}
 
 	guessesLeft--;
-} while (guessesLeft >= 0);
-
-let subTitle = document.createElement('h2');
-subTitle.textContent = `You ${won ? 'had' : 'have'} ${won ? guessesLeft : '0'} guess(es) left! The number was ${num}!`;
-document.querySelector('h1').after(subTitle);
+	if (guessesLeft === 0) return;
+	setTimeout(game, 1000);
+}
